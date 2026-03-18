@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iLovePomodoro - Pomodoro Timer Online</title>
+    <meta name="description"
+        content="Boost your deep work with iLovePomodoro, the ultimate free Pomodoro timer online. Manage tasks, customize focus sessions, and crush your goals with our minimalist productivity tool.">
+    <meta name="keywords"
+        content="Pomodoro Timer Online, Productivity technique, 25-minute focus timer, time management tool, study timer with tasks, online focus clock, Pomodoro method for work, Productivity, PomodoroTechnique, TimeManagement, StudyTools, DeepWork, FocusTimer">
+    <meta name="author" content="iLovePomodoro">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/png" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ilovepomodoro.com/">
+    <meta property="og:title" content="iLovePomodoro - Pomodoro Timer Online">
+    <meta property="og:description"
+        content="Boost your deep work with iLovePomodoro, the ultimate free Pomodoro timer online. Manage tasks, customize focus sessions, and crush your goals with our minimalist productivity tool.">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="iLovePomodoro - Pomodoro Timer Online">
+    <meta name="twitter:description"
+        content="Boost your deep work with iLovePomodoro, the ultimate free Pomodoro timer online. Manage tasks, customize focus sessions, and crush your goals with our minimalist productivity tool.">
+
+    <!-- Hreflang Tags for Multi-language SEO -->
+    <link rel="alternate" hreflang="x-default" href="https://ilovepomodoro.com/" />
+    <link rel="alternate" hreflang="en" href="https://ilovepomodoro.com/" />
+    <link rel="alternate" hreflang="es" href="https://ilovepomodoro.com/es/" />
+    <link rel="alternate" hreflang="hi" href="https://ilovepomodoro.com/hi/" />
+    <link rel="alternate" hreflang="zh" href="https://ilovepomodoro.com/zh/" />
+    <link rel="alternate" hreflang="ja" href="https://ilovepomodoro.com/ja/" />
+    <link rel="alternate" hreflang="pt" href="https://ilovepomodoro.com/pt/" />
+    <link rel="alternate" hreflang="fr" href="https://ilovepomodoro.com/fr/" />
+    <link rel="alternate" hreflang="de" href="https://ilovepomodoro.com/de/" />
+    <link rel="alternate" hreflang="ar" href="https://ilovepomodoro.com/ar/" />
+    <link rel="alternate" hreflang="ru" href="https://ilovepomodoro.com/ru/" />
+    <link rel="canonical" href="https://ilovepomodoro.com/" />
+
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "iLovePomodoro",
+      "operatingSystem": "Web",
+      "applicationCategory": "ProductivityApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "A beautiful, interactive Pomodoro Timer built with Glassmorphism to help you stay focused, defeat procrastination, and manage your tasks effectively.",
+      "featureList": [
+        "Customizable study intervals",
+        "Short and long break timers",
+        "Task management",
+        "Activity reports and history",
+        "Multi-language support",
+        "Dark mode and color themes"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What is the Pomodoro Technique?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Pomodoro Technique is a time management system that uses a timer to break down work into 25-minute intervals, separated by short breaks."
+        }
+      }, {
+        "@type": "Question",
+        "name": "How do you use a Pomodoro timer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start the focus timer and work on your task for 25 minutes. Take a 5-minute short break. After completing 4 Pomodoros, take a long break of 15-30 minutes."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Why is Timeboxing so effective?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It enforces a rhythm of effort and recovery, prevents burnout, keeps your mind fresh, limits cognitive fatigue, and helps chunk overwhelming projects into actionable segments."
+        }
+      }]
+    }
+    </script>
+
+    <!-- Tailwind CSS v3 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: 'var(--brand-400, #38bdf8)',
+                            500: 'var(--brand-500, #0ea5e9)',
+                            600: 'var(--brand-600, #0284c7)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glass': 'var(--glass-shadow)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EM0T4LSJQN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-EM0T4LSJQN');
+    </script>
+</head>
+
+<body
+    class="bg-[color:var(--bg-color)] text-[color:var(--text-color)] min-h-screen font-sans antialiased flex flex-col relative overflow-x-hidden selection:bg-brand-500 selection:text-white transition-colors duration-500">
+
+    <!-- Ambient glowing backgrounds for Glassmorphism effect -->
+    <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-brand-600/20 blur-[120px] pointer-events-none mix-blend-screen transition-colors duration-1000"
+        id="bg-blob-1"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-indigo-600/20 blur-[120px] pointer-events-none mix-blend-screen transition-colors duration-1000"
+        id="bg-blob-2"></div>
+
+    <!-- Header Navigation -->
+    <header class="w-full flex justify-between items-center p-4 sm:p-6 z-10 max-w-4xl mx-auto">
+        <div class="flex items-center gap-2 text-xl font-bold tracking-tight text-[color:var(--text-color)]">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-7 h-7 text-brand-400"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22 C 5 22 3 17 3 12 C 3 8 7 6 12 6 C 17 6 21 8 21 12 C 21 17 19 22 12 22 Z" />
+                <path d="M12 6 C 12 6 9 2 6 2" stroke="#10b981" />
+                <path d="M12 6 C 12 6 15 2 18 2" stroke="#10b981" />
+                <path d="M12 6 V 1" stroke="#10b981" />
+                <circle cx="12" cy="14" r="3" />
+                <path d="M12 14 L 12 11.5" />
+            </svg>
+            <span class="hidden sm:inline" data-i18n="appTitle">iLovePomodoro</span>
+        </div>
+        <div class="flex items-center gap-1 sm:gap-3">
+            <button id="btn-report"
+                class="p-2 sm:p-2.5 rounded-xl bg-[color:var(--btn-glass)] border border-[color:var(--glass-border)] shadow-glass hover:bg-[color:var(--btn-hover)] transition-all focus:outline-none focus:ring-2 focus:ring-brand-500"
+                aria-label="Reports">
+                <i data-lucide="bar-chart-2" class="w-5 h-5 opacity-80"></i>
+            </button>
+            <button id="btn-fullscreen"
+                class="hidden sm:block p-2 sm:p-2.5 rounded-xl bg-[color:var(--btn-glass)] border border-[color:var(--glass-border)] shadow-glass hover:bg-[color:var(--btn-hover)] transition-all focus:outline-none focus:ring-2 focus:ring-brand-500"
+                aria-label="Toggle Fullscreen">
+                <i data-lucide="maximize" class="w-5 h-5 opacity-80" id="icon-fullscreen"></i>
+            </button>
+            <button id="btn-theme"
+                class="p-2 sm:p-2.5 rounded-xl bg-[color:var(--btn-glass)] border border-[color:var(--glass-border)] shadow-glass hover:bg-[color:var(--btn-hover)] transition-all focus:outline-none focus:ring-2 focus:ring-brand-500"
+                aria-label="Toggle Theme">
+                <i data-lucide="sun" class="w-5 h-5 opacity-80 hidden dark:block"></i>
+                <i data-lucide="moon" class="w-5 h-5 opacity-80 block dark:hidden"></i>
+            </button>
+            <select id="btn-lang"
+                class="w-20 sm:w-auto py-2 sm:py-2.5 px-0.5 sm:px-1 rounded-xl bg-[color:var(--btn-glass)] border border-[color:var(--glass-border)] shadow-glass hover:bg-[color:var(--btn-hover)] transition-all focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs sm:text-sm font-bold opacity-80 appearance-none cursor-pointer text-center text-[color:var(--text-color)] text-ellipsis overflow-hidden"
+                aria-label="Switch Language">
+                <option value="en">English (EN)</option>
+                <option value="es">Español (ES)</option>
+                <option value="hi">हिन्दी (HI)</option>
+                <option value="zh">中文 (ZH)</option>
+                <option value="ja">日本語 (JA)</option>
+                <option value="pt">Português (PT)</option>
+                <option value="fr">Français (FR)</option>
+                <option value="de">Deutsch (DE)</option>
+                <option value="ar">العربية (AR)</option>
+                <option value="ru">Русский (RU)</option>
+            </select>
+            <button id="btn-settings"
+                class="p-2 sm:p-2.5 rounded-xl bg-[color:var(--btn-glass)] border border-[color:var(--glass-border)] shadow-glass hover:bg-[color:var(--btn-hover)] transition-all focus:outline-none focus:ring-2 focus:ring-brand-500"
+                aria-label="Settings">
+                <i data-lucide="settings" class="w-5 h-5 opacity-80"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main
+        class="flex-1 w-full max-w-lg mx-auto z-10 flex flex-col items-center justify-start pt-4 sm:pt-6 px-4 pb-20 gap-6 sm:gap-8">
+
+        <!-- Visible H1 for SEO -->
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-center tracking-tight mb-[-0.5rem] mt-2 text-[color:var(--text-color)] drop-shadow-sm"
+            data-i18n="mainTitle">Pomodoro Timer Online</h1>
+
+        <!-- Timer App Container -->
+        <div
+            class="w-full glass-panel rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-8 relative overflow-hidden">
+
+            <!-- Mode Selector -->
+            <div class="flex bg-[color:var(--input-bg)] p-1.5 rounded-2xl w-full max-w-sm justify-between backdrop-blur-md border border-[color:var(--glass-border)] relative z-10"
+                role="group" aria-label="Timer Modes">
+                <button class="mode-btn active flex-1 py-2 px-3 rounded-xl text-sm font-medium transition-all shadow-sm"
+                    data-mode="focus" data-i18n="modeFocus">Focus</button>
+                <button
+                    class="mode-btn flex-1 py-2 px-3 rounded-xl text-sm font-medium transition-all opacity-70 hover:opacity-100"
+                    data-mode="shortBreak" data-i18n="modeShortBreak">Short Break</button>
+                <button
+                    class="mode-btn flex-1 py-2 px-3 rounded-xl text-sm font-medium transition-all opacity-70 hover:opacity-100"
+                    data-mode="longBreak" data-i18n="modeLongBreak">Long Break</button>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="relative flex justify-center items-center group mt-4">
+                <!-- Circular SVG Progress Bar -->
+                <svg class="w-64 h-64 sm:w-72 sm:h-72 transform -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="transparent" stroke="var(--glass-border)" stroke-width="3" />
+                    <circle id="timer-progress" cx="50" cy="50" r="45" fill="transparent" stroke="currentColor"
+                        stroke-width="4" stroke-dasharray="283" stroke-dashoffset="0" stroke-linecap="round"
+                        class="text-brand-400 transition-all duration-1000 ease-linear shadow-[0_0_15px_rgba(0,0,0,0.5)]" />
+                </svg>
+
+                <!-- Time Text overlay -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="time-display"
+                        class="text-6xl sm:text-7xl font-bold tracking-tighter drop-shadow-md tabular-nums text-[color:var(--text-color)]">25:00</span>
+                    <span id="mode-label" class="mt-2 text-sm font-medium uppercase tracking-widest opacity-80"
+                        data-i18n="labelFocusSession">Focus Session</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-6 mt-2 relative z-10">
+                <button id="btn-toggle"
+                    class="w-20 h-20 rounded-full bg-brand-500 hover:bg-brand-400 text-white flex items-center justify-center shadow-[0_10px_30px_rgba(14,165,233,0.3)] hover:shadow-[0_15px_40px_rgba(14,165,233,0.4)] transition-all focus:outline-none focus:ring-4 focus:ring-brand-500/50 active:scale-95 group">
+                    <i data-lucide="play" class="w-8 h-8 ml-1 group-[.is-running]:hidden"></i>
+                    <i data-lucide="pause" class="w-8 h-8 hidden group-[.is-running]:block"></i>
+                </button>
+
+                <button id="btn-reset"
+                    class="w-12 h-12 rounded-full bg-[color:var(--btn-glass)] border border-[color:var(--glass-border)] shadow-glass hover:bg-[color:var(--btn-hover)] flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-slate-500 active:scale-95"
+                    aria-label="Reset Timer">
+                    <i data-lucide="rotate-ccw" class="w-5 h-5 opacity-80"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Task Management Section -->
+        <div class="w-full glass-panel rounded-3xl p-6 sm:p-8 flex flex-col gap-5 relative">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold flex items-center gap-2">
+                    <i data-lucide="list-todo" class="w-5 h-5 text-brand-400"></i>
+                    <span data-i18n="tasksTitle">Tasks</span>
+                </h3>
+            </div>
+
+            <form id="task-form" class="flex gap-3">
+                <input type="text" id="task-input" placeholder="What are you working on?"
+                    class="flex-1 bg-[color:var(--input-bg)] border border-[color:var(--input-border)] rounded-xl px-4 py-3 text-sm placeholder:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-[color:var(--text-color)]"
+                    required autocomplete="off">
+                <button type="submit"
+                    class="bg-[color:var(--btn-hover)] border border-[color:var(--glass-border)] px-4 py-3 rounded-xl transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 active:scale-95">
+                    <i data-lucide="plus" class="w-5 h-5 opacity-80"></i>
+                </button>
+            </form>
+
+            <ul id="task-list" class="flex flex-col gap-3 mt-2 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
+                <li class="text-center opacity-70 text-sm py-4 italic" id="empty-state" data-i18n="emptyTasks">No tasks
+                    yet. Add one above!</li>
+            </ul>
+        </div>
+
+        <!-- SEO/Content Section -->
+        <section class="w-full mt-8 md:mt-16 space-y-8 pb-12">
+            <article class="glass-panel p-6 sm:p-8 rounded-3xl space-y-6 text-[color:var(--text-color)]">
+
+                <header>
+                    <h2 class="text-2xl font-extrabold tracking-tight mb-4" data-i18n="seoHeroTitle">Master Your Focus:
+                        The Science Behind the Pomodoro Technique and Why You Need a Digital Partner</h2>
+
+                    <!-- SVG Illustration with Alt Text for SEO -->
+                    <div class="w-full flex justify-center my-6"
+                        aria-label="Pomodoro technique 25 minute focus cycle diagram" role="img">
+                        <svg class="w-full max-w-md h-auto text-brand-500 drop-shadow-sm opacity-90"
+                            viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="200" fill="transparent" />
+                            <!-- Work Phase -->
+                            <rect x="20" y="60" width="160" height="80" rx="12" fill="currentColor" fill-opacity="0.1"
+                                stroke="currentColor" stroke-width="2" />
+                            <text x="100" y="95" font-family="sans-serif" font-weight="bold" font-size="16"
+                                fill="currentColor" text-anchor="middle">Focus Session</text>
+                            <text x="100" y="120" font-family="sans-serif" font-size="14" fill="currentColor"
+                                opacity="0.8" text-anchor="middle">25 Minutes</text>
+                            <!-- Arrow -->
+                            <path d="M 190 100 L 210 100" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                stroke-dasharray="0 8" />
+                            <polygon points="214,100 206,95 206,105" fill="currentColor" />
+                            <!-- Break Phase -->
+                            <rect x="230" y="70" width="100" height="60" rx="12" fill="url(#breakGrad)" stroke="#10b981"
+                                stroke-width="2" />
+                            <text x="280" y="100" font-family="sans-serif" font-weight="bold" font-size="14"
+                                fill="#10b981" text-anchor="middle">Short Break</text>
+                            <text x="280" y="120" font-family="sans-serif" font-size="12" fill="#10b981" opacity="0.8"
+                                text-anchor="middle">5 Minutes</text>
+                        </svg>
+                    </div>
+
+                    <p class="text-sm leading-relaxed opacity-90" data-i18n="seoHeroP1">In an era of constant
+                        notifications, social media pings, and the "always-on" digital culture, staying focused is no
+                        longer just a skill—it is a superpower. Whether you are a student preparing for exams, a
+                        software developer tackling complex code, or a creative professional juggling multiple projects,
+                        time is your most valuable asset.</p>
+                    <p class="text-sm leading-relaxed opacity-90 mt-3" data-i18n="seoHeroP2">If you have ever reached
+                        the end of a workday feeling exhausted but realizing you haven't actually finished your most
+                        important task, you aren't alone. The problem isn't usually a lack of effort; it is a lack of
+                        structure. This is where the Pomodoro Technique and tools like iLovePomodoro.com come in to
+                        transform your workflow.</p>
+                </header>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-2" data-i18n="seoWhatIsTitle">What is the Pomodoro Technique?</h3>
+                    <p class="text-sm leading-relaxed opacity-90 mb-3" data-i18n="seoWhatIsP1">Invented in the late
+                        1980s by Francesco Cirillo, the Pomodoro Technique is a time management method that uses a timer
+                        to break work into intervals, traditionally 25 minutes in length, separated by short breaks.
+                        Each interval is known as a pomodoro, from the Italian word for 'tomato', after the
+                        tomato-shaped kitchen timer Cirillo used as a university student.</p>
+                    <p class="text-sm leading-relaxed opacity-90" data-i18n="seoWhatIsP2">The beauty of this method lies
+                        in its simplicity. By breaking large tasks into manageable chunks, you reduce the "intimidation
+                        factor" of a big project. More importantly, the frequent breaks keep your mind fresh and prevent
+                        the mental fatigue that often leads to procrastination.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-2" data-i18n="seoIntroTitle">Introducing iLovePomodoro.com: Your New
+                        Productivity Hub</h3>
+                    <p class="text-sm leading-relaxed opacity-90 mb-3" data-i18n="seoIntroP1">While a kitchen timer
+                        works, the modern digital professional needs something more integrated. iLovePomodoro.com was
+                        designed with a minimalist, distraction-free aesthetic to serve as your central productivity
+                        station.</p>
+                    <p class="text-sm leading-relaxed opacity-90 mb-3" data-i18n="seoIntroP2">Unlike cluttered apps that
+                        require a steep learning curve, iLovePomodoro offers:</p>
+                    <ul class="list-disc list-inside text-sm leading-relaxed opacity-90 space-y-2 ml-2">
+                        <li data-i18n="seoIntroL1"><strong>Seamless Transitions:</strong> One-click toggling between
+                            Focus sessions, Short Breaks, and Long Breaks.</li>
+                        <li data-i18n="seoIntroL2"><strong>Integrated Task Management:</strong> A built-in "Tasks"
+                            section to list exactly what you are working on, ensuring your focus remains singular.</li>
+                        <li data-i18n="seoIntroL3"><strong>Modern UI/UX:</strong> A dark-themed, eye-friendly interface
+                            that fits perfectly into a developer or designer’s setup.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-2" data-i18n="seoHowToTitle">How to Use the 25-Minute Timer for
+                        Maximum Results</h3>
+                    <p class="text-sm leading-relaxed opacity-90 mb-3" data-i18n="seoHowToP1">To get the most out of
+                        your sessions on iLovePomodoro, follow these five proven steps:</p>
+                    <ul class="list-none text-sm leading-relaxed opacity-90 space-y-2">
+                        <li data-i18n="seoHowTo1"><strong>1. Identify Your "Big Rocks":</strong> Before you start the
+                            timer, use the Task section on the site to write down your primary goal. Don't just say
+                            "work"; be specific, like "Draft three paragraphs of the SEO article."</li>
+                        <li data-i18n="seoHowTo2"><strong>2. Set the Focus Timer:</strong> Hit the play button on the
+                            25-minute Focus Session. During this time, your only job is the task at hand. If a
+                            distraction pops into your head, write it down for later and immediately return to the
+                            timer.</li>
+                        <li data-i18n="seoHowTo3"><strong>3. Take Your Short Break:</strong> When the timer ends, do not
+                            keep working. Use the Short Break feature. Get up, stretch, grab a glass of water, or look
+                            away from the screen. This 5-minute reset is what allows your brain to stay sharp for the
+                            next round.</li>
+                        <li data-i18n="seoHowTo4"><strong>4. Repeat and Track:</strong> Complete four "Pomodoros." After
+                            the fourth session, use the Long Break feature. This 15-30 minute interval is crucial for
+                            long-term stamina throughout a 8-hour workday.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-2" data-i18n="seoWhyTitle">Why iLovePomodoro Follows E-E-A-T
+                        Principles</h3>
+                    <p class="text-sm leading-relaxed opacity-90 mb-3" data-i18n="seoWhyP1">As a creator of online
+                        tools, credibility is everything. iLovePomodoro.com is built on the foundation of productivity
+                        science. The interface is purposefully designed to minimize "cognitive load"—the amount of
+                        mental effort being used in the working memory. By keeping the site fast, accessible, and free
+                        of intrusive ads, we provide a trustworthy environment where users can actually get work done.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-2" data-i18n="seoBenefitsTitle">The Benefits of Digital Time
+                        Management</h3>
+                    <ul class="list-disc list-inside text-sm leading-relaxed opacity-90 space-y-2 ml-2">
+                        <li data-i18n="seoBenefits1"><strong>Combats Procrastination:</strong> Starting is the hardest
+                            part. Telling yourself "I only have to work for 25 minutes" lowers the barrier to entry.
+                        </li>
+                        <li data-i18n="seoBenefits2"><strong>Improves Quality of Work:</strong> By eliminating
+                            multitasking, you engage in "Deep Work," which leads to fewer errors and more creative
+                            breakthroughs.</li>
+                        <li data-i18n="seoBenefits3"><strong>Prevents Burnout:</strong> The mandatory breaks ensure you
+                            aren't staring at a screen for four hours straight, which is the primary cause of digital
+                            eye strain and mental exhaustion.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-2" data-i18n="seoCustomizeTitle">Customize Your Workflow</h3>
+                    <p class="text-sm leading-relaxed opacity-90 mb-3" data-i18n="seoCustomizeP1">Every brain works
+                        differently. While the 25/5 split is the standard, some people prefer the 50/10 rule (the
+                        "Double Pomodoro"). iLovePomodoro allows you the flexibility to choose the interval that fits
+                        your current energy level. Whether you need a quick sprint or a long-distance marathon, the tool
+                        adapts to you.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-2" data-i18n="seoFinalTitle">Final Thoughts: Start Your First
+                        Session Today</h3>
+                    <p class="text-sm leading-relaxed opacity-90 mb-3" data-i18n="seoFinalP1">Productivity isn't about
+                        working harder; it’s about working smarter. By combining the psychological power of the Pomodoro
+                        Technique with the clean, functional design of iLovePomodoro.com, you are setting yourself up
+                        for success.</p>
+                    <p class="text-sm leading-relaxed opacity-90" data-i18n="seoFinalP2">Stop letting your day run you.
+                        Take control of your time, one 25-minute block at a time.</p>
+                </div>
+
+            </article>
+        </section>
+
+    </main>
+
+    <!-- Site Footer -->
+    <footer
+        class="w-full border-t border-[color:var(--glass-border)] bg-[color:var(--bg-color)]/30 backdrop-blur-md py-8 z-10 relative">
+        <div
+            class="max-w-4xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-[color:var(--text-color)] opacity-80">
+            <div>
+                &copy; 2026 iLovePomodoro. All rights reserved.
+            </div>
+            <nav class="flex flex-wrap justify-center gap-4 md:gap-6">
+                <a href="about.html" class="hover:text-brand-500 transition-colors">About Us</a>
+                <a href="mailto:rjrapture@gmail.com" class="hover:text-brand-500 transition-colors">Contact Us</a>
+                <a href="privacy.html" class="hover:text-brand-500 transition-colors">Privacy Policy</a>
+                <a href="disclaimer.html" class="hover:text-brand-500 transition-colors">Disclaimer</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Settings Modal Overlay -->
+    <div id="settings-modal"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 modal-container">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm modal-backdrop" data-target="settings-modal"></div>
+        <div
+            class="bg-[color:var(--bg-color)] border border-[color:var(--glass-border)] shadow-2xl rounded-3xl w-full max-w-md relative z-10 transform translate-y-4 scale-95 transition-all duration-300 modal-content">
+            <div class="flex items-center justify-between p-6 border-b border-[color:var(--input-border)]">
+                <h2 class="text-lg font-bold flex items-center gap-2">
+                    <i data-lucide="settings-2" class="w-5 h-5 opacity-70"></i>
+                    <span data-i18n="settingsTitle">Settings</span>
+                </h2>
+                <button
+                    class="btn-close-modal opacity-70 hover:opacity-100 transition-colors p-1 rounded-lg hover:bg-[color:var(--input-bg)]"
+                    data-target="settings-modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6">
+                <!-- Theme Color Selector -->
+                <div>
+                    <h3 class="text-sm font-semibold opacity-70 mb-3 uppercase tracking-wider" data-i18n="themeColor">
+                        Theme Color</h3>
+                    <div class="flex gap-3" id="theme-color-picker">
+                        <button
+                            class="w-8 h-8 rounded-full bg-sky-500 shadow-lg ring-2 ring-offset-2 ring-sky-500 dark:ring-offset-slate-900 ring-offset-[color:var(--bg-color)] focus:outline-none transition-all scale-110"
+                            data-color="sky"></button>
+                        <button
+                            class="w-8 h-8 rounded-full bg-rose-500 opacity-60 hover:opacity-100 focus:outline-none transition-all"
+                            data-color="rose"></button>
+                        <button
+                            class="w-8 h-8 rounded-full bg-violet-500 opacity-60 hover:opacity-100 focus:outline-none transition-all"
+                            data-color="violet"></button>
+                        <button
+                            class="w-8 h-8 rounded-full bg-emerald-500 opacity-60 hover:opacity-100 focus:outline-none transition-all"
+                            data-color="emerald"></button>
+                        <button
+                            class="w-8 h-8 rounded-full bg-amber-500 opacity-60 hover:opacity-100 focus:outline-none transition-all"
+                            data-color="amber"></button>
+                    </div>
+                </div>
+
+                <hr class="border-[color:var(--input-border)]">
+
+                <!-- Durations -->
+                <div>
+                    <h3 class="text-sm font-semibold opacity-70 mb-4 uppercase tracking-wider" data-i18n="durations">
+                        Durations (minutes)</h3>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="flex flex-col gap-2">
+                            <label for="input-focus" class="text-xs opacity-70 text-center"
+                                data-i18n="modeFocus">Focus</label>
+                            <input type="number" id="input-focus" min="1" max="90" value="25"
+                                class="bg-[color:var(--input-bg)] border border-[color:var(--input-border)] rounded-xl px-3 py-2 text-center text-[color:var(--text-color)] focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="input-short" class="text-xs opacity-70 text-center"
+                                data-i18n="modeShortBreak">Short Break</label>
+                            <input type="number" id="input-short" min="1" max="30" value="5"
+                                class="bg-[color:var(--input-bg)] border border-[color:var(--input-border)] rounded-xl px-3 py-2 text-center text-[color:var(--text-color)] focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label for="input-long" class="text-xs opacity-70 text-center"
+                                data-i18n="modeLongBreak">Long Break</label>
+                            <input type="number" id="input-long" min="1" max="60" value="15"
+                                class="bg-[color:var(--input-bg)] border border-[color:var(--input-border)] rounded-xl px-3 py-2 text-center text-[color:var(--text-color)] focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-[color:var(--input-border)]">
+
+                <!-- Toggles -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm" data-i18n="autoStartBreaks">Auto-start Breaks</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="toggle-autobreak" class="sr-only peer">
+                            <div
+                                class="w-11 h-6 bg-[color:var(--input-border)] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500">
+                            </div>
+                        </label>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm" data-i18n="tickTockSound">Tick-Tock Sound</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="toggle-ticktock" class="sr-only peer">
+                            <div
+                                class="w-11 h-6 bg-[color:var(--input-border)] peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-[color:var(--input-border)] flex justify-end">
+                <button id="btn-save-settings"
+                    class="bg-brand-600 hover:bg-brand-500 text-white px-6 py-2.5 rounded-xl font-medium transition-all shadow-lg active:scale-95"
+                    data-i18n="saveChanges">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Modal Overlay -->
+    <div id="report-modal"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 modal-container">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm modal-backdrop" data-target="report-modal"></div>
+        <div
+            class="bg-[color:var(--bg-color)] border border-[color:var(--glass-border)] shadow-2xl rounded-3xl w-full max-w-lg relative z-10 transform translate-y-4 scale-95 transition-all duration-300 modal-content flex flex-col max-h-[90vh]">
+            <div class="flex items-center justify-between p-6 border-b border-[color:var(--input-border)]">
+                <h2 class="text-lg font-bold flex items-center gap-2">
+                    <i data-lucide="bar-chart-2" class="w-5 h-5 opacity-70"></i>
+                    <span data-i18n="reportsTitle">Activity Report</span>
+                </h2>
+                <button
+                    class="btn-close-modal opacity-70 hover:opacity-100 transition-colors p-1 rounded-lg hover:bg-[color:var(--input-bg)]"
+                    data-target="report-modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto custom-scrollbar flex-1 space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div
+                        class="bg-[color:var(--input-bg)] border border-[color:var(--input-border)] rounded-2xl p-4 flex flex-col items-center justify-center">
+                        <span class="text-3xl font-bold text-brand-500" id="stat-pomodoros">0</span>
+                        <span class="text-sm opacity-70 mt-1" data-i18n="statPomodoros">Pomodoros Today</span>
+                    </div>
+                    <div
+                        class="bg-[color:var(--input-bg)] border border-[color:var(--input-border)] rounded-2xl p-4 flex flex-col items-center justify-center">
+                        <span class="text-3xl font-bold text-brand-500" id="stat-focus-time">0h 0m</span>
+                        <span class="text-sm opacity-70 mt-1" data-i18n="statFocusTime">Focus Time Today</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-semibold opacity-70 mb-3" data-i18n="reportHistory">Recent History</h3>
+                    <ul id="report-history-list" class="space-y-2">
+                        <li class="text-sm opacity-60 italic text-center py-4" data-i18n="noHistory">No data available
+                            yet. Start the timer!</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-6 border-t border-[color:var(--input-border)] flex justify-end">
+                <button
+                    class="btn-close-modal bg-[color:var(--btn-hover)] border border-[color:var(--glass-border)] px-6 py-2.5 rounded-xl font-medium transition-all shadow-sm active:scale-95"
+                    data-target="report-modal" data-i18n="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

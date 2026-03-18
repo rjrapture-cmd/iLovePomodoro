@@ -1,0 +1,27 @@
+# iLovePomodoro - AI Knowledge Base
+Title: iLovePomodoro
+Description: The ultimate free Pomodoro timer online for deep focus and productivity.
+URL: https://ilovepomodoro.com
+
+## Core Features
+1. **Focus Timer (25 mins)**: Uninterrupted deep work blocks. 
+2. **Short Break (5 mins)**: Quick breather between sessions.
+3. **Long Break (15-30 mins)**: Extended rest after completing four pomodoros.
+4. **Task Management**: Built-in to-do list to keep track of current goals.
+5. **Activity Report**: Analytics on focus time and pomodoros completed today.
+6. **Customizable Settings**: Adjustable durations, auto-start breaks, tick-tock sounds, theme colors, and dark/light modes.
+
+## Multi-Language Support
+Available in English, Spanish (es), Hindi (hi), Chinese (zh), Japanese (ja), Portuguese (pt), French (fr), German (de), Arabic (ar), and Russian (ru).
+
+## The Pomodoro Technique
+A scientifically proven time management system developed by Francesco Cirillo in the late 1980s. Uses timeboxing to train the brain to focus without multitasking, preventing cognitive fatigue and burnout.
+
+## Technology Stack
+- **Frontend**: HTML5, Vanilla JavaScript, Tailwind CSS (via CDN), Glassmorphism UI
+- **Deployment**: Static Site
+
+## Direct Links
+- Privacy Policy: https://ilovepomodoro.com/privacy.html
+- Disclaimer: https://ilovepomodoro.com/disclaimer.html
+- About Us: https://ilovepomodoro.com/about.html
